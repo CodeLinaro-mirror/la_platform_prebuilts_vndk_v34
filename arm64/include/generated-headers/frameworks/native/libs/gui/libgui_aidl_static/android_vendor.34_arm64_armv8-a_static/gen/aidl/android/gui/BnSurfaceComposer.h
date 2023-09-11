@@ -310,12 +310,12 @@ public:
   ::android::binder::Status getMaxAcquiredBufferCount(int32_t* _aidl_return) override {
     return _aidl_delegate->getMaxAcquiredBufferCount(_aidl_return);
   }
-  ::android::binder::Status addWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener) override {
+  ::android::binder::Status addWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener, ::android::gui::WindowInfosListenerInfo* _aidl_return) override {
     ::android::sp<::android::gui::IWindowInfosListenerDelegator> _windowInfosListener;
     if (windowInfosListener) {
       _windowInfosListener = ::android::sp<::android::gui::IWindowInfosListenerDelegator>::cast(delegate(windowInfosListener));
     }
-    return _aidl_delegate->addWindowInfosListener(_windowInfosListener);
+    return _aidl_delegate->addWindowInfosListener(_windowInfosListener, _aidl_return);
   }
   ::android::binder::Status removeWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener) override {
     ::android::sp<::android::gui::IWindowInfosListenerDelegator> _windowInfosListener;

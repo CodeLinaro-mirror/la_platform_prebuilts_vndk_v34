@@ -28,6 +28,7 @@
 #include <android/gui/OverlayProperties.h>
 #include <android/gui/PullAtomData.h>
 #include <android/gui/StaticDisplayInfo.h>
+#include <android/gui/WindowInfosListenerInfo.h>
 #include <array>
 #include <binder/Enums.h>
 #include <binder/IBinder.h>
@@ -69,6 +70,7 @@ class IWindowInfosListener;
 class OverlayProperties;
 class PullAtomData;
 class StaticDisplayInfo;
+class WindowInfosListenerInfo;
 }  // namespace android::gui
 namespace android {
 namespace gui {
@@ -143,7 +145,7 @@ public:
   virtual ::android::binder::Status setOverrideFrameRate(int32_t uid, float frameRate) = 0;
   virtual ::android::binder::Status getGpuContextPriority(int32_t* _aidl_return) = 0;
   virtual ::android::binder::Status getMaxAcquiredBufferCount(int32_t* _aidl_return) = 0;
-  virtual ::android::binder::Status addWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener) = 0;
+  virtual ::android::binder::Status addWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener, ::android::gui::WindowInfosListenerInfo* _aidl_return) = 0;
   virtual ::android::binder::Status removeWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener) = 0;
   virtual ::android::binder::Status getOverlaySupport(::android::gui::OverlayProperties* _aidl_return) = 0;
 };  // class ISurfaceComposer
@@ -324,7 +326,7 @@ public:
   ::android::binder::Status getMaxAcquiredBufferCount(int32_t* /*_aidl_return*/) override {
     return ::android::binder::Status::fromStatusT(::android::UNKNOWN_TRANSACTION);
   }
-  ::android::binder::Status addWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& /*windowInfosListener*/) override {
+  ::android::binder::Status addWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& /*windowInfosListener*/, ::android::gui::WindowInfosListenerInfo* /*_aidl_return*/) override {
     return ::android::binder::Status::fromStatusT(::android::UNKNOWN_TRANSACTION);
   }
   ::android::binder::Status removeWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& /*windowInfosListener*/) override {
