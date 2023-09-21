@@ -3,7 +3,6 @@
 #include <binder/IInterface.h>
 #include <android/gui/IWindowInfosListener.h>
 #include <android/gui/BnWindowInfosListener.h>
-#include <android/gui/BnWindowInfosReportedListener.h>
 #include <binder/Delegate.h>
 
 
@@ -21,12 +20,8 @@ public:
   explicit IWindowInfosListenerDelegator(const ::android::sp<IWindowInfosListener> &impl) : _aidl_delegate(impl) {}
 
   ::android::sp<IWindowInfosListener> getImpl() { return _aidl_delegate; }
-  ::android::binder::Status onWindowInfosChanged(const ::android::gui::WindowInfosUpdate& update, const ::android::sp<::android::gui::IWindowInfosReportedListener>& windowInfosReportedListener) override {
-    ::android::sp<::android::gui::IWindowInfosReportedListenerDelegator> _windowInfosReportedListener;
-    if (windowInfosReportedListener) {
-      _windowInfosReportedListener = ::android::sp<::android::gui::IWindowInfosReportedListenerDelegator>::cast(delegate(windowInfosReportedListener));
-    }
-    return _aidl_delegate->onWindowInfosChanged(update, _windowInfosReportedListener);
+  ::android::binder::Status onWindowInfosChanged(const ::android::gui::WindowInfosUpdate& update) override {
+    return _aidl_delegate->onWindowInfosChanged(update);
   }
 private:
   ::android::sp<IWindowInfosListener> _aidl_delegate;

@@ -3307,7 +3307,7 @@ vndk_prebuilt_shared {
         enabled: true,
         support_system_process: true,
     },
-    min_sdk_version: "29",
+    min_sdk_version: "30",
     licenses: ["vndk-v34-libutils-license"],
     arch: {
         x86: {
