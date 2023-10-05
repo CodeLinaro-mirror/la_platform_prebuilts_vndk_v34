@@ -11,7 +11,7 @@ class BpWindowInfosListener : public ::android::BpInterface<IWindowInfosListener
 public:
   explicit BpWindowInfosListener(const ::android::sp<::android::IBinder>& _aidl_impl);
   virtual ~BpWindowInfosListener() = default;
-  ::android::binder::Status onWindowInfosChanged(const ::android::gui::WindowInfosUpdate& update, const ::android::sp<::android::gui::IWindowInfosReportedListener>& windowInfosReportedListener) override;
+  ::android::binder::Status onWindowInfosChanged(const ::android::gui::WindowInfosUpdate& update) override;
 };  // class BpWindowInfosListener
 }  // namespace gui
 }  // namespace android
