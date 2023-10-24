@@ -68,7 +68,7 @@ public:
   ::android::binder::Status setOverrideFrameRate(int32_t uid, float frameRate) override;
   ::android::binder::Status getGpuContextPriority(int32_t* _aidl_return) override;
   ::android::binder::Status getMaxAcquiredBufferCount(int32_t* _aidl_return) override;
-  ::android::binder::Status addWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener) override;
+  ::android::binder::Status addWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener, ::android::gui::WindowInfosListenerInfo* _aidl_return) override;
   ::android::binder::Status removeWindowInfosListener(const ::android::sp<::android::gui::IWindowInfosListener>& windowInfosListener) override;
   ::android::binder::Status getOverlaySupport(::android::gui::OverlayProperties* _aidl_return) override;
 };  // class BpSurfaceComposer
